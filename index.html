@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryan's Coffee Shop!</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========== BASE ========== */
+
+        :root {
+            --dark: #2c231c;
+            --dark-2: #30271f;
+            --cream: #f1eeeb;
+            --beige: #e2d9c7;
+            --text: #302a24;
+            --muted: #77716b;
+            --border: #e3dfd7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Poppins", Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* ========== HERO SECTION ========== */
+
+        .hero {
+            height: 77vh;
+            min-height: 480px;
+            position: relative;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                url("https://images.unsplash.com/photo-1547240089-566513e12c89?auto=format&fit=crop&w=2000&q=85");
+            background-size: cover;
+            background-position: center 48%;
+            color: white;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            width: 88%;
+            margin: auto;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 44px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.7;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .search {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        /* Mobile menu (pure CSS, no JavaScript) */
+
+        #menu-toggle {
+            display: none;
+        }
+
+        .menu-icon {
+            display: none;
+            width: 26px;
+            cursor: pointer;
+        }
+
+        .menu-icon span {
+            display: block;
+            height: 2px;
+            background: white;
+            margin: 6px 0;
+            border-radius: 2px;
+        }
+
+        /* HERO CONTENT */
+
+        .hero-content {
+            position: absolute;
+            top: 38%;
+            left: 11.4%;
+        }
+
+        .hero-content h3 {
+            font-size: 20px;
+            margin-bottom: 7px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 {
+            font-size: 30px;
+            line-height: 1.45;
+            font-weight: 700;
+            margin-bottom: 17px;
+        }
+
+        /* Hero button (renamed so it no longer clashes with the card buttons) */
+        .hero-btn {
+            display: inline-block;
+            background: #f8f7f4;
+            color: #292929;
+            padding: 11px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* ========== CATEGORY SECTION ========== */
+
+        .categories {
+            min-height: 23vh;
+            background-color: var(--beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 100px;
+            padding: 30px 20px;
+        }
+
+        .category {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            color: #686152;
+            text-decoration: none;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .category:hover {
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .category svg {
+            width: 58px;
+            height: 58px;
+        }
+
+        .category p {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        /* ========== SPECIAL MENU SECTION ========== */
+
+        .special-menu {
+            background: var(--cream);
+            padding: 40px 7% 20px;
+            color: var(--text);
+        }
+
+        .menu-section {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+
+        .product-card {
+            position: relative;
+            padding: 9px;
+            background: #f0ede9;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            min-width: 0;
+            box-shadow: 0 2px 8px rgba(48, 39, 31, 0.06);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(48, 39, 31, 0.14);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 247px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .favorite {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            line-height: 1;
+            color: white;
+            background: rgba(0, 0, 0, 0.25);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .favorite:hover {
+            color: #ffb4a8;
+        }
+
+        .product-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 7px;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-description {
+            font-size: 9px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 11px;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .card-btn {
+            background: var(--dark-2);
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .card-btn:hover {
+            background: #4a3b2e;
+        }
+
+        /* CAROUSEL ARROWS */
+
+        .carousel-arrow {
+            position: absolute;
+            top: 55%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 50%;
+            background: #e8e4dc;
+            color: #888477;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .carousel-arrow:hover {
+            background: #dcd5c8;
+        }
+
+        .arrow-left {
+            left: -45px;
+        }
+
+        .arrow-right {
+            right: -45px;
+        }
+
+        /* ========== COFFEE BEANS BANNER ========== */
+
+        .beans-banner {
+            position: relative;
+            background: var(--beige);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+            overflow: hidden;
+        }
+
+        .beans-img {
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .beans-left {
+            left: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .beans-right {
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .banner-text {
+            position: relative;
+            max-width: 420px;
+            z-index: 1;
+        }
+
+        .banner-text h2 {
+            font-size: 34px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 22px;
+        }
+
+        .dark-btn {
+            display: inline-block;
+            background: var(--dark-2);
+            color: white;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .dark-btn:hover {
+            background: #4a3b2e;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+
+        .testimonials {
+            background: var(--cream);
+            padding: 55px 7% 50px;
+            text-align: center;
+        }
+
+        .script-title {
+            font-family: "Brush Script MT", "Segoe Script", cursive;
+            font-size: 20px;
+            color: var(--muted);
+        }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            align-items: center;
+        }
+
+        .review-card {
+            background: #f7f5f2;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: left;
+            box-shadow: 0 2px 8px rgba(48, 39, 31, 0.06);
+        }
+
+        .review-card.featured {
+            background: white;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(48, 39, 31, 0.12);
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .reviewer img {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .reviewer h4 {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .reviewer span {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .stars {
+            margin-left: auto;
+            color: #f5a623;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .review-card p {
+            font-size: 10px;
+            line-height: 1.7;
+            color: #5d5750;
+        }
+
+        .review-card.featured p {
+            font-size: 12px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 26px;
+        }
+
+        .dots span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #cfc8bc;
+        }
+
+        .dots span.active {
+            background: var(--dark);
+        }
+
+        /* ========== NEWSLETTER ========== */
+
+        .newsletter {
+            position: relative;
+            background: var(--beige);
+            padding: 60px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .newsletter .beans-img {
+            width: 200px;
+            height: 200px;
+        }
+
+        .newsletter h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .newsletter p {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 6px 0 18px;
+        }
+
+        .subscribe-form {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .subscribe-form input {
+            width: 280px;
+            max-width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #d8cfbd;
+            border-radius: 30px;
+            background: white;
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+        }
+
+        .subscribe-form input:focus {
+            border-color: var(--dark);
+        }
+
+        .subscribe-form button {
+            background: var(--dark-2);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .subscribe-form button:hover {
+            background: #4a3b2e;
+        }
+
+        /* ========== FOOTER ========== */
+
+        .footer {
+            background: var(--dark);
+            color: #d9d2c6;
+            padding: 45px 7% 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr repeat(5, 1fr);
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .footer h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .footer ul {
+            list-style: none;
+        }
+
+        .footer li {
+            margin-bottom: 7px;
+        }
+
+        .footer li a {
+            font-size: 10px;
+            color: #b3aa9c;
+            text-decoration: none;
+        }
+
+        .footer li a:hover {
+            color: white;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .socials a {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #d9d2c6;
+        }
+
+        .socials a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .socials svg {
+            width: 13px;
+            height: 13px;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 10px;
+            color: #8d8477;
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+
+        @media (max-width: 1000px) {
+            .carousel-arrow {
+                display: none;
+            }
+
+            .special-menu {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 220px;
+            }
+
+            .review-grid {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+                margin: 0 auto;
+            }
+
+            .beans-img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .beans-left {
+                left: -90px;
+            }
+
+            .beans-right {
+                right: -90px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                width: 90%;
+            }
+
+            .menu-icon {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+                padding: 20px 28px;
+                background: rgba(44, 35, 28, 0.95);
+                border-radius: 10px;
+            }
+
+            #menu-toggle:checked ~ .nav-links {
+                display: flex;
+            }
+
+            .hero {
+                height: 70vh;
+                background-position: 55% center;
+            }
+
+            .hero-content {
+                left: 7%;
+                right: 5%;
+                top: 38%;
+            }
+
+            .hero-content h1 {
+                font-size: 26px;
+            }
+
+            .categories {
+                gap: 0;
+                justify-content: space-around;
+                padding: 25px 8px;
+            }
+
+            .category svg {
+                width: 45px;
+                height: 45px;
+            }
+
+            .category p {
+                font-size: 9px;
+            }
+
+            .banner-text h2 {
+                font-size: 26px;
+            }
+
+            .newsletter .beans-img {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .special-menu {
+                padding: 25px 15px 5px;
+            }
+
+            .product-grid {
+                gap: 10px;
+            }
+
+            .product-image {
+                height: 160px;
+            }
+
+            .product-name {
+                font-size: 13px;
+            }
+
+            .product-description {
+                font-size: 8px;
+            }
+
+            .product-price {
+                font-size: 12px;
+            }
+
+            .card-btn {
+                padding: 6px 8px;
+                font-size: 8px;
+            }
+
+            .beans-banner .beans-img {
+                display: none;
+            }
+
+            .banner-text {
+                text-align: center;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero-content h1 {
+                font-size: 23px;
+            }
+
+            .categories {
+                gap: 8px;
+            }
+
+            .category svg {
+                width: 38px;
+                height: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HERO SECTION ========== -->
+
+    <section class="hero" id="home">
+
+        <!-- NAVIGATION BAR -->
+
+        <header class="navbar">
+
+            <a href="#home" class="logo">COFFEE</a>
+
+            <input type="checkbox" id="menu-toggle">
+
+            <nav class="nav-links">
+                <a href="#home">HOME</a>
+                <a href="#coffee">COFFEE</a>
+                <a href="#bakery">BAKERY</a>
+                <a href="#shop">SHOP</a>
+                <a href="#about">ABOUT</a>
+                <a href="#">LOGIN</a>
+            </nav>
+
+            <div class="nav-right">
+                <svg class="search" viewBox="0 0 24 24"
+                     fill="none" stroke="white" stroke-width="2"
+                     aria-label="Search">
+                    <circle cx="10.5" cy="10.5" r="7"></circle>
+                    <path d="M16 16L22 22"></path>
+                </svg>
+
+                <label for="menu-toggle" class="menu-icon" aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </label>
+            </div>
+
+        </header>
+
+        <!-- HERO TEXT -->
+
+        <div class="hero-content">
+            <h3>Welcome!</h3>
+            <h1>
+                We serve the richest coffee<br>
+                in the city!
+            </h1>
+            <a href="#coffee" class="hero-btn">Order Now</a>
+        </div>
+
+    </section>
+
+
+    <!-- ========== COFFEE CATEGORY SECTION ========== -->
+
+    <section class="categories">
+
+        <!-- HOT COFFEE -->
+        <a href="#coffee" class="category">
+            <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M18 25h29v17a12 12 0 0 1-12 12h-5a12 12 0 0 1-12-12z"/>
+                <path d="M47 29h5a8 8 0 0 1 0 16h-7"
+                      fill="none" stroke="currentColor" stroke-width="5"/>
+                <path d="M25 17c-2-5 8-5 6-11M39 18c-2-5 8-5 6-11"
+                      fill="none" stroke="currentColor" stroke-width="3"/>
+            </svg>
+            <p>Hot Coffee</p>
+        </a>
+
+        <!-- COLD COFFEE -->
+        <a href="#coffee" class="category">
+            <svg viewBox="0 0 64 64" fill="none"
+                 stroke="currentColor" stroke-width="4">
+                <path d="M25 7h14M32 7v8"/>
+                <path d="M17 18h30l-3 39H20z"/>
+                <path d="M21 24h22l-2 27H23z" fill="currentColor"/>
+                <path d="m27 29 10 10m0-10L27 39"
+                      stroke="#e2d9c7" stroke-width="3"/>
+            </svg>
+            <p>Cold Coffee</p>
+        </a>
+
+        <!-- CUP COFFEE -->
+        <a href="#coffee" class="category">
+            <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M13 15h38l-4-7H17z"/>
+                <path d="M14 20h36l-2 9H16z"/>
+                <path d="M17 34h30l-3 23H20z"/>
+                <path d="M32 39c-5 4-4 12 0 12s5-8 0-12z" fill="#e2d9c7"/>
+            </svg>
+            <p>Cup Coffee</p>
+        </a>
+
+        <!-- DESSERT -->
+        <a href="#bakery" class="category">
+            <svg viewBox="0 0 64 64" fill="currentColor">
+                <path d="M8 34l35 12 13-8v13L42 59 8 47z"/>
+                <path d="M8 24l35 12 13-8v13L42 49 8 37z"/>
+                <path d="M36 12c7-6 17-1 17 7 0 7-7 13-15 12-7-1-10-9-2-19z"/>
+                <circle cx="43" cy="18" r="2.5" fill="#e2d9c7"/>
+                <circle cx="51" cy="25" r="2.5" fill="#e2d9c7"/>
+            </svg>
+            <p>Dessert</p>
+        </a>
+
+    </section>
+
+
+    <!-- ========== SPECIAL COFFEE AND DESSERT SECTION ========== -->
+
+    <section class="special-menu">
+
+        <!-- SPECIAL COFFEE -->
+
+        <div class="menu-section" id="coffee">
+
+            <h2 class="menu-title">OUR SPECIAL COFFEE</h2>
+
+            <div class="product-grid">
+
+                <!-- LUNGO COFFEE -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=85"
+                         alt="Lungo Coffee">
+                    <h3 class="product-name">Lungo Coffee</h3>
+                    <p class="product-description">An espresso coffee drink, topped with a small amount of milk</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 199</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- DALGONA COFFEE -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?auto=format&fit=crop&w=600&q=85"
+                         alt="Dalgona Coffee">
+                    <h3 class="product-name">Dalgona Coffee</h3>
+                    <p class="product-description">Whipped coffee made using instant coffee</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 159</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- ICED COFFEE -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=85"
+                         alt="Iced Coffee">
+                    <h3 class="product-name">Iced Coffee</h3>
+                    <p class="product-description">Iced coffee is a coffee beverage served cold</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 149</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- FILTER COFFEE -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=85"
+                         alt="Filter Coffee">
+                    <h3 class="product-name">Filter Coffee</h3>
+                    <p class="product-description">75% coffee and 25% chicory, freshly roasted</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 59</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-arrow arrow-left" aria-label="Previous">‹</button>
+            <button class="carousel-arrow arrow-right" aria-label="Next">›</button>
+
+        </div>
+
+
+        <!-- SPECIAL DESSERT -->
+
+        <div class="menu-section" id="bakery">
+
+            <h2 class="menu-title">OUR SPECIAL DESSERT</h2>
+
+            <div class="product-grid">
+
+                <!-- GULAB JAMUN -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <!-- TODO: replace with a real Gulab Jamun photo -->
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=600&q=85"
+                         alt="Gulab Jamun">
+                    <h3 class="product-name">Gulab Jamun</h3>
+                    <p class="product-description">Made with milk solids, sugar, rose water &amp; cardamom</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 199</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- CHOCOLATE TIRAMISU -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=85"
+                         alt="Chocolate Tiramisu">
+                    <h3 class="product-name">Chocolate Tiramisu</h3>
+                    <p class="product-description">Made with layers of mascarpone cream, chocolate &amp; coffee</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 250</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- CHURROS -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1624371414361-e670edf4898d?auto=format&fit=crop&w=600&q=85"
+                         alt="Churros">
+                    <h3 class="product-name">Churros</h3>
+                    <p class="product-description">Served with hot chocolate made with bittersweet chocolate</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 170</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+                <!-- AUSTRALIAN LAMINGTONS -->
+                <div class="product-card">
+                    <button class="favorite" aria-label="Add to favourites">♡</button>
+                    <img class="product-image"
+                         src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=85"
+                         alt="Australian Lamingtons">
+                    <h3 class="product-name">Australian Lamingtons</h3>
+                    <p class="product-description">Made with a delicious sponge cake</p>
+                    <div class="product-bottom">
+                        <span class="product-price">Rs. 280</span>
+                        <button class="card-btn">Order Now</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="carousel-arrow arrow-left" aria-label="Previous">‹</button>
+            <button class="carousel-arrow arrow-right" aria-label="Next">›</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========== COFFEE BEANS BANNER ========== -->
+
+    <section class="beans-banner" id="shop">
+
+        <img class="beans-img beans-left"
+             src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80"
+             alt="">
+
+        <div class="banner-text">
+            <h2>Check out our best coffee beans</h2>
+            <a href="#" class="dark-btn">Explore our products →</a>
+        </div>
+
+        <img class="beans-img beans-right"
+             src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80"
+             alt="">
+
+    </section>
+
+
+    <!-- ========== TESTIMONIALS ========== -->
+
+    <section class="testimonials" id="about">
+
+        <p class="script-title">Come and join</p>
+        <h2 class="section-title">OUR HAPPY CUSTOMERS</h2>
+
+        <div class="review-grid">
+
+            <div class="review-card">
+                <div class="reviewer">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="Jane Adams">
+                    <div>
+                        <h4>Jane Adams</h4>
+                        <span>Customer</span>
+                    </div>
+                    <div class="stars">★★★★☆</div>
+                </div>
+                <p>
+                    Cappuccino is a must for me every morning. After 30 days here
+                    my coffee breaks feel more special than ever. This cappuccino
+                    is perfectly balanced and I recommend it to everyone!
+                </p>
+            </div>
+
+            <div class="review-card featured">
+                <div class="reviewer">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="Sam Williams">
+                    <div>
+                        <h4>Sam Williams</h4>
+                        <span>Regular customer</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p>
+                    I've been ordering beans from you for ten years, the quality of
+                    the product is consistently high! I'm grateful for the care that
+                    goes into the roasts and the excellent customer service. Your
+                    beans give way to the best cups of coffee.
+                </p>
+            </div>
+
+            <div class="review-card">
+                <div class="reviewer">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=120&q=80" alt="Angela Gonzales">
+                    <div>
+                        <h4>Angela Gonzales</h4>
+                        <span>Customer</span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p>
+                    I've been ordering beans from you for years, the quality of the
+                    product is consistently high. I'm grateful for the care put into
+                    every roast and the friendly service.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="dots">
+            <span></span>
+            <span class="active"></span>
+            <span></span>
+        </div>
+
+    </section>
+
+
+    <!-- ========== NEWSLETTER ========== -->
+
+    <section class="newsletter">
+
+        <img class="beans-img beans-left"
+             src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=400&q=80"
+             alt="">
+
+        <h2>Join in and get 15% Off!</h2>
+        <p>Subscribe to our newsletter and get 15% discount code.</p>
+
+        <form class="subscribe-form" onsubmit="event.preventDefault(); this.reset(); alert('Thanks for subscribing!');">
+            <input type="email" placeholder="Email address" required>
+            <button type="submit">Subscribe</button>
+        </form>
+
+        <img class="beans-img beans-right"
+             src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=400&q=80"
+             alt="">
+
+    </section>
+
+
+    <!-- ========== FOOTER ========== -->
+
+    <footer class="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <div class="footer-logo">COFFEE</div>
+            </div>
+
+            <div>
+                <h4>PRIVACY</h4>
+                <ul>
+                    <li><a href="#">Terms of use</a></li>
+                    <li><a href="#">Privacy policy</a></li>
+                    <li><a href="#">Cookies</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>SERVICES</h4>
+                <ul>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Order ahead</a></li>
+                    <li><a href="#">Menu</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>ABOUT US</h4>
+                <ul>
+                    <li><a href="#">Find a location</a></li>
+                    <li><a href="#">About us</a></li>
+                    <li><a href="#">Our story</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>INFORMATION</h4>
+                <ul>
+                    <li><a href="#">Plans &amp; pricing</a></li>
+                    <li><a href="#">Sell your products</a></li>
+                    <li><a href="#">Jobs</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>SOCIAL MEDIA</h4>
+                <div class="socials">
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.3 1.7-2.2-.8.5-1.6.8-2.5 1A4 4 0 0 0 12 8.9 11.4 11.4 0 0 1 3.7 4.7a4 4 0 0 0 1.2 5.4c-.6 0-1.3-.2-1.8-.5 0 2 1.4 3.6 3.2 4a4 4 0 0 1-1.8.1 4 4 0 0 0 3.8 2.8A8 8 0 0 1 2 18.1 11.3 11.3 0 0 0 8.3 20c7.5 0 11.7-6.3 11.7-11.7v-.5c.8-.6 1.5-1.3 2-2z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.7-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h4v12H4zM6 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm4 6h4v1.7c.6-1 1.9-2 3.8-2 4 0 4.2 2.6 4.2 6V21h-4v-5.5c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H10z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="copyright">© 2026 Coffee. All rights reserved.</p>
+
+    </footer>
+
+</body>
+</html>
