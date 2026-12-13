@@ -14,13 +14,13 @@
         /* ========== BASE ========== */
 
         :root {
-            --dark: #2c231c;
-            --dark-2: #30271f;
-            --cream: #f1eeeb;
-            --beige: #e2d9c7;
-            --text: #302a24;
-            --muted: #77716b;
-            --border: #e3dfd7;
+            --dark: #14213d;
+            --dark-2: #1e5bb8;
+            --cream: #eef3fa;
+            --beige: #cfe0f5;
+            --text: #1c2a3e;
+            --muted: #5f6f84;
+            --border: #d6e1ef;
         }
 
         * {
@@ -56,7 +56,7 @@
             min-height: 480px;
             position: relative;
             background:
-                linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+                linear-gradient(rgba(10, 35, 80, 0.45), rgba(10, 35, 80, 0.35)),
                 url("https://images.unsplash.com/photo-1547240089-566513e12c89?auto=format&fit=crop&w=2000&q=85");
             background-size: cover;
             background-position: center 48%;
@@ -157,7 +157,7 @@
         .hero-btn {
             display: inline-block;
             background: #f8f7f4;
-            color: #292929;
+            color: #1e5bb8;
             padding: 11px 25px;
             border-radius: 30px;
             text-decoration: none;
@@ -188,7 +188,7 @@
             flex-direction: column;
             align-items: center;
             gap: 7px;
-            color: #686152;
+            color: #2f5f9e;
             text-decoration: none;
             transition: transform 0.2s, color 0.2s;
         }
@@ -239,17 +239,17 @@
         .product-card {
             position: relative;
             padding: 9px;
-            background: #f0ede9;
+            background: #f3f7fc;
             border: 1px solid var(--border);
             border-radius: 12px;
             min-width: 0;
-            box-shadow: 0 2px 8px rgba(48, 39, 31, 0.06);
+            box-shadow: 0 2px 8px rgba(20, 45, 90, 0.06);
             transition: transform 0.25s, box-shadow 0.25s;
         }
 
         .product-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 10px 22px rgba(48, 39, 31, 0.14);
+            box-shadow: 0 10px 22px rgba(20, 45, 90, 0.14);
         }
 
         .product-image {
@@ -326,7 +326,7 @@
         }
 
         .card-btn:hover {
-            background: #4a3b2e;
+            background: #2b7be4;
         }
 
         /* CAROUSEL ARROWS */
@@ -339,8 +339,8 @@
             height: 30px;
             border: none;
             border-radius: 50%;
-            background: #e8e4dc;
-            color: #888477;
+            background: #dbe7f6;
+            color: #3b6db3;
             font-size: 22px;
             line-height: 1;
             cursor: pointer;
@@ -348,7 +348,7 @@
         }
 
         .carousel-arrow:hover {
-            background: #dcd5c8;
+            background: #c6d9f1;
         }
 
         .arrow-left {
@@ -420,7 +420,7 @@
         }
 
         .dark-btn:hover {
-            background: #4a3b2e;
+            background: #2b7be4;
         }
 
         /* ========== TESTIMONIALS ========== */
@@ -451,18 +451,18 @@
         }
 
         .review-card {
-            background: #f7f5f2;
+            background: #f6f9fd;
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 18px;
             text-align: left;
-            box-shadow: 0 2px 8px rgba(48, 39, 31, 0.06);
+            box-shadow: 0 2px 8px rgba(20, 45, 90, 0.06);
         }
 
         .review-card.featured {
             background: white;
             padding: 24px;
-            box-shadow: 0 10px 25px rgba(48, 39, 31, 0.12);
+            box-shadow: 0 10px 25px rgba(20, 45, 90, 0.12);
         }
 
         .reviewer {
@@ -499,7 +499,7 @@
         .review-card p {
             font-size: 10px;
             line-height: 1.7;
-            color: #5d5750;
+            color: #4a5a70;
         }
 
         .review-card.featured p {
@@ -517,7 +517,7 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #cfc8bc;
+            background: #b9cde8;
         }
 
         .dots span.active {
@@ -564,7 +564,7 @@
             width: 280px;
             max-width: 100%;
             padding: 10px 16px;
-            border: 1px solid #d8cfbd;
+            border: 1px solid #b9cde8;
             border-radius: 30px;
             background: white;
             font-family: inherit;
@@ -589,14 +589,14 @@
         }
 
         .subscribe-form button:hover {
-            background: #4a3b2e;
+            background: #2b7be4;
         }
 
         /* ========== FOOTER ========== */
 
         .footer {
             background: var(--dark);
-            color: #d9d2c6;
+            color: #d3def0;
             padding: 45px 7% 25px;
         }
 
@@ -630,7 +630,7 @@
 
         .footer li a {
             font-size: 10px;
-            color: #b3aa9c;
+            color: #9fb3d1;
             text-decoration: none;
         }
 
@@ -650,7 +650,7 @@
             place-items: center;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.08);
-            color: #d9d2c6;
+            color: #d3def0;
         }
 
         .socials a:hover {
@@ -665,7 +665,7 @@
         .copyright {
             text-align: center;
             font-size: 10px;
-            color: #8d8477;
+            color: #7d92b3;
             margin-top: 35px;
             padding-top: 18px;
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -740,7 +740,7 @@
                 align-items: flex-start;
                 gap: 16px;
                 padding: 20px 28px;
-                background: rgba(44, 35, 28, 0.95);
+                background: rgba(20, 33, 61, 0.95);
                 border-radius: 10px;
             }
 
@@ -923,7 +923,7 @@
                 <path d="M17 18h30l-3 39H20z"/>
                 <path d="M21 24h22l-2 27H23z" fill="currentColor"/>
                 <path d="m27 29 10 10m0-10L27 39"
-                      stroke="#e2d9c7" stroke-width="3"/>
+                      stroke="#cfe0f5" stroke-width="3"/>
             </svg>
             <p>Cold Coffee</p>
         </a>
@@ -934,7 +934,7 @@
                 <path d="M13 15h38l-4-7H17z"/>
                 <path d="M14 20h36l-2 9H16z"/>
                 <path d="M17 34h30l-3 23H20z"/>
-                <path d="M32 39c-5 4-4 12 0 12s5-8 0-12z" fill="#e2d9c7"/>
+                <path d="M32 39c-5 4-4 12 0 12s5-8 0-12z" fill="#cfe0f5"/>
             </svg>
             <p>Cup Coffee</p>
         </a>
@@ -945,8 +945,8 @@
                 <path d="M8 34l35 12 13-8v13L42 59 8 47z"/>
                 <path d="M8 24l35 12 13-8v13L42 49 8 37z"/>
                 <path d="M36 12c7-6 17-1 17 7 0 7-7 13-15 12-7-1-10-9-2-19z"/>
-                <circle cx="43" cy="18" r="2.5" fill="#e2d9c7"/>
-                <circle cx="51" cy="25" r="2.5" fill="#e2d9c7"/>
+                <circle cx="43" cy="18" r="2.5" fill="#cfe0f5"/>
+                <circle cx="51" cy="25" r="2.5" fill="#cfe0f5"/>
             </svg>
             <p>Dessert</p>
         </a>
